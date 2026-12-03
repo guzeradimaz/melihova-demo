@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Melihova Cake Stories — торт с доставкой по Минску (демо)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3ECE3">
+<meta property="og:title" content="Melihova Cake Stories — заказ из любой страны (демо)">
+<meta property="og:description" content="Торт с доставкой по Минску. Оплата картой любого банка.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3ECE3;--paper:#EFE7DD;--card:#FBF8F4;--ink:#241A16;--ink2:#5E504A;--muted:#988a82;--line:#E0D5C9;--accent:#8C2F39;--ok:#2F6B4F}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.serif{font-family:Cormorant,Georgia,serif;font-weight:500;letter-spacing:-.015em}
+.cap{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+
+.ribbon{display:flex;justify-content:center;gap:8px;font-size:11px;text-align:center;padding:8px 20px;color:var(--ink2);border-bottom:1px solid var(--line)}
+.ribbon a{font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:rgba(243,236,227,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .wrap{display:flex;align-items:center;height:56px;gap:12px}
+.back{width:34px;height:34px;margin-left:-8px;display:none;place-items:center;font-size:20px}
+.back.show{display:grid}
+.logo{flex:1;min-width:0;font-size:21px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo i{font-style:italic;color:var(--ink2)}
+.tog{display:flex;font-size:12px;font-weight:500;color:var(--muted)}
+.tog button{padding:6px 4px}
+.tog button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:2px;background:var(--ink);color:#F6EFE6;font-size:14px;font-weight:500;letter-spacing:.03em;text-decoration:none}
+.btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:disabled{background:#B9ACA3}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(243,236,227,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:16px}
+.bar small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bar b{font-family:Cormorant,serif;font-weight:600;font-size:26px;line-height:1.05;white-space:nowrap}
+.bar .btn{flex:1}
+.screen{display:none;padding-bottom:100px}
+.screen.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* home */
+.hero{padding:24px 0 0}
+.hero h1{font-size:48px;line-height:.96;margin:12px 0 14px}
+.hero h1 i{font-style:italic}
+.hero p{color:var(--ink2);max-width:350px}
+.hero .ph{margin:20px -20px 0;aspect-ratio:1000/1000;background:var(--paper);position:relative}
+
+.stamp{position:absolute;left:20px;bottom:18px;background:var(--card);border:1px solid var(--line);padding:10px 12px;font-size:12px;line-height:1.35;max-width:230px}
+.stamp b{display:block;font-size:13px}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.flags span{font-size:11.5px;border:1px solid var(--line);padding:5px 9px;color:var(--ink2);background:var(--card)}
+section{padding-top:46px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.sh h2{font-size:34px;line-height:1}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.prod{flex:0 0 66%;scroll-snap-align:start;text-align:left}
+.prod .ph{aspect-ratio:1/1;background:var(--paper)}
+.prod h3{font-family:Cormorant,serif;font-weight:500;font-size:22px;line-height:1.15;margin:12px 0 2px}
+.prod p{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.prod .pr{font-size:13px;font-weight:500}
+.how{display:grid;gap:0;border-top:1px solid var(--line)}
+.how div{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.how .n{font-family:Cormorant,serif;font-style:italic;font-size:26px;line-height:1;color:var(--accent);width:28px;flex:0 0 28px}
+.how b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.how p{font-size:13px;color:var(--ink2)}
+.quote{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote p{font-family:Cormorant,serif;font-style:italic;font-size:24px;line-height:1.25}
+footer{margin-top:46px;padding:24px 0 10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer p{margin-bottom:5px}
+
+/* steps */
+.stephead{padding:22px 0 6px}
+.stephead .cap{margin-bottom:8px}
+.stephead h2{font-size:36px;line-height:1}
+.prog{display:flex;gap:4px;margin-top:16px}
+.prog i{flex:1;height:2px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+.cakehero{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cakehero .ph{width:96px;height:96px;flex:0 0 96px;background:var(--paper)}
+.cakehero h3{font-family:Cormorant,serif;font-weight:500;font-size:26px;line-height:1.05}
+.cakehero p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.blk{padding:22px 0;border-bottom:1px solid var(--line)}
+.blk h4{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+.blk h4 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink2)}
+.weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.w{height:64px;border:1px solid var(--line);text-align:center;background:var(--card)}
+.w b{display:block;font-family:Cormorant,serif;font-weight:500;font-size:22px;line-height:1.1}
+.w span{font-size:11px;color:var(--muted)}
+.w.on{border-color:var(--ink);background:var(--ink);color:#F6EFE6}
+.w.on span{color:#CBBDB2}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}
+.opt:last-child{border-bottom:0}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid #B8AAA0;flex:0 0 18px;position:relative}
+.opt.on .dot{border-color:var(--ink)}
+.opt.on .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.opt.sq .dot{border-radius:3px}
+.opt.sq.on .dot{background:var(--ink)}
+.opt.sq.on .dot::after{inset:2px 5px 5px 5px;border-radius:0;background:none;border:solid #F6EFE6;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.opt em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:64px;height:62px;border:1px solid var(--line);background:var(--card);padding:0 10px;text-align:center}
+.chip b{display:block;font-family:Cormorant,serif;font-weight:500;font-size:22px;line-height:1.05}
+.chip span{font-size:11px;color:var(--muted)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#F6EFE6}
+.chip.on span{color:#CBBDB2}
+.chip.sm{height:42px;font-size:13px}
+.field{display:block;width:100%;height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:0;border-radius:0;font-size:15px;outline:none}
+textarea.field{height:76px;padding-top:12px;resize:none;line-height:1.4}
+.field::placeholder{color:#B1A39A}
+.fl{display:block;font-size:11px;color:var(--muted);margin-top:14px}
+.fl:first-child{margin-top:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cardnote{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:6px;font-family:Cormorant,serif;font-style:italic;font-size:19px;line-height:1.3;min-height:70px;color:var(--ink2)}
+
+/* pay */
+.line{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line span:first-child{color:var(--ink2)}
+.line.t{border-bottom:0;font-weight:600;font-size:15px}
+.cur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cur button{height:42px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500}
+.cur button.on{border-color:var(--ink);background:var(--ink);color:#F6EFE6}
+.cardf{background:var(--ink);color:#F6EFE6;padding:18px;margin-top:14px}
+.cardf .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cardf .cap{color:#BBAEA4}
+.cardf .field{border-color:#6B5B53;color:#F6EFE6}
+.cardf .fl{color:#9F928A}
+.brand{font-size:11px;font-weight:600;padding:3px 7px;border:1px solid #6B5B53;color:#E8DDD3}
+.secure{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink2);margin:14px 0 18px}
+.secure svg{flex:0 0 16px}
+
+/* 3ds */
+.tds{position:fixed;inset:0;z-index:60;background:rgba(36,26,22,.55);display:none;align-items:flex-end;justify-content:center}
+.tds.on{display:flex}
+.tds .box{width:100%;max-width:560px;background:#fff;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:fade .25s}
+.tds .bankrow{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:16px;font-size:12px;color:#666}
+.tds .bankrow b{font-size:15px;color:#111}
+.tds h3{font-size:18px;font-weight:600;margin-bottom:6px;color:#111}
+.tds p{font-size:13px;color:#555;margin-bottom:12px}
+.tds table{width:100%;font-size:13px;margin-bottom:14px;color:#333}
+.tds td{padding:3px 0} .tds td:last-child{text-align:right;font-weight:500}
+.otp{display:flex;gap:8px;margin-bottom:14px}
+.otp input{width:48px;height:54px;text-align:center;font-size:22px;border:1px solid #ccc;border-radius:6px;outline:none}
+.otp input:focus{border-color:#111}
+.tds .btn{background:#111;border-radius:6px}
+
+/* track */
+.okhead{text-align:center;padding:30px 0 8px}
+.ring{width:64px;height:64px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;font-size:24px}
+.okhead h2{font-size:36px;line-height:1.05;margin:8px 0 8px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ok)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.timeline{margin:22px 0}
+.tl{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);align-items:center}
+.tl::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #B8AAA0;flex:0 0 9px}
+.tl.done{color:var(--ink)}
+.tl.done::before{background:var(--ink);border-color:var(--ink)}
+.tl.now{color:var(--ink);font-weight:600}
+.tl.now::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 4px rgba(47,107,79,.15)}
+.tl em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
+.readyph{margin:6px 0 10px;background:var(--paper);aspect-ratio:1/1;position:relative;display:none}
+.readyph.on{display:block;animation:fade .4s}
+.readyph span{position:absolute;left:12px;top:12px;background:var(--card);font-size:11px;padding:5px 8px;border:1px solid var(--line)}
+.summary{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:14px;font-size:13.5px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.summary div span:first-child{color:var(--muted)}
+.summary div span:last-child{text-align:right}
+.ownerpromo{margin-top:18px;border:1px dashed #C9B9AD;padding:16px;font-size:13px;color:var(--ink2)}
+.ownerpromo b{color:var(--ink)}
+.ownerpromo a{display:inline-block;margin-top:10px;font-weight:600;color:var(--accent);text-decoration:none}
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-6px);background:var(--ink);color:#F6EFE6;padding:11px 16px;font-size:13px;z-index:70;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.spin{width:20px;height:20px;border:2px solid rgba(246,239,230,.35);border-top-color:#F6EFE6;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><span data-t="ribbon"></span><a href="owner/" target="_blank" data-t="ownerLink"></a></div>
+<header><div class="wrap">
+  <button class="back" id="back" aria-label="back">←</button>
+  <div class="logo serif">Melihova <i>Cake Stories</i></div>
+  <div class="tog" id="langT"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<div class="screen" id="s-home">
+  <div class="hero">
+    <div class="cap" data-t="heroCap"></div>
+    <h1 class="serif" data-t="heroT"></h1>
+    <p data-t="heroS"></p>
+    <div class="flags" id="flags"></div>
+    <div class="ph"><img src="img/hero.jpg" alt="">
+      <div class="stamp"><b data-t="stampT"></b><span data-t="stampS"></span></div>
+    </div>
+  </div>
+  <section>
+    <div class="sh"><h2 class="serif" data-t="catT"></h2><span class="cap" data-t="swipe"></span></div>
+    <div class="rail" id="catalog"></div>
+  </section>
+  <section>
+    <div class="sh"><h2 class="serif" data-t="howT"></h2></div>
+    <div class="how" id="how"></div>
+  </section>
+  <section>
+    <div class="quote"><p data-t="quote"></p><div class="cap" style="margin-top:12px" data-t="quoteW"></div></div>
+  </section>
+  <footer>
+    <p class="serif" style="font-size:24px;color:var(--ink)">Melihova <i>Cake Stories</i></p>
+    <p data-t="addr"></p><p>+375 29 168-87-48</p>
+    <p style="margin-top:14px" data-t="disc"></p>
+    <p>Photos: Wikimedia Commons, CC BY / CC BY-SA, retouched.</p>
+  </footer>
+</div>
+
+<!-- CAKE -->
+<div class="screen" id="s-cake">
+  <div class="stephead"><div class="cap" data-t="step1"></div><h2 class="serif" data-t="cakeT"></h2><div class="prog"><i class="on"></i><i></i><i></i></div></div>
+  <div class="cakehero"><div class="ph"><img id="ckImg" alt=""></div><div><h3 id="ckName"></h3><p id="ckDesc"></p></div></div>
+  <div class="blk"><h4><b data-t="weight"></b><span id="kgV"></span></h4><div class="weights" id="weights"></div></div>
+  <div class="blk"><h4><b data-t="filling"></b></h4><div id="fills"></div></div>
+  <div class="blk"><h4><b data-t="decor"></b></h4><div id="decor"></div></div>
+  <div class="blk" style="border:0"><h4><b data-t="inscr"></b><span data-t="optional"></span></h4><input class="field" id="inscr" maxlength="30"></div>
+</div>
+
+<!-- DELIVERY -->
+<div class="screen" id="s-dlv">
+  <div class="stephead"><div class="cap" data-t="step2"></div><h2 class="serif" data-t="dlvT"></h2><div class="prog"><i class="on"></i><i class="on"></i><i></i></div></div>
+  <div class="blk"><h4><b data-t="date"></b><span id="dateV"></span></h4><div class="chips" id="dates"></div></div>
+  <div class="blk"><h4><b data-t="slot"></b></h4><div class="chips" id="slots"></div></div>
+  <div class="blk">
+    <h4><b data-t="recipient"></b></h4>
+    <label class="fl" data-t="rName"></label><input class="field" id="rName">
+    <label class="fl" data-t="rPhone"></label><input class="field" id="rPhone" inputmode="tel">
+    <label class="fl" data-t="rAddr"></label><input class="field" id="rAddr">
+    <div class="hint" style="margin-top:10px" data-t="rHint"></div>
+  </div>
+  <div class="blk">
+    <h4><b data-t="note"></b><span data-t="optional"></span></h4>
+    <textarea class="field" id="note" maxlength="200"></textarea>
+    <div class="cardnote" id="notePrev"></div>
+  </div>
+  <div class="blk" style="border:0">
+    <h4><b data-t="you"></b></h4>
+    <label class="fl" data-t="sName"></label><input class="field" id="sName">
+    <label class="fl" data-t="sContact"></label><input class="field" id="sContact">
+  </div>
+</div>
+
+<!-- PAY -->
+<div class="screen" id="s-pay">
+  <div class="stephead"><div class="cap" data-t="step3"></div><h2 class="serif" data-t="payT"></h2><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="blk"><div id="lines"></div></div>
+  <div class="blk"><h4><b data-t="currency"></b><span data-t="curHint"></span></h4><div class="cur" id="curs"></div></div>
+  <div class="blk" style="border:0">
+    <h4><b data-t="card"></b></h4>
+    <div class="cardf">
+      <div class="top"><span class="cap" data-t="anyBank"></span><span style="display:flex;gap:4px"><span class="brand">VISA</span><span class="brand">Mastercard</span></span></div>
+      <label class="fl">Card number</label><input class="field" id="cardNo" value="5355 0712 3456 7814" inputmode="numeric">
+      <div class="row2"><div><label class="fl">MM / YY</label><input class="field" value="09 / 29"></div><div><label class="fl">CVC</label><input class="field" value="•••"></div></div>
+      <label class="fl">Cardholder</label><input class="field" id="holder" value="SIOBHAN MURPHY">
+    </div>
+    <div class="secure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="secure"></span></div>
+  </div>
+</div>
+
+<!-- TRACK -->
+<div class="screen" id="s-track">
+  <div class="okhead">
+    <div class="ring">✓</div>
+    <div class="live"><i></i><span data-t="live"></span></div>
+    <h2 class="serif" id="trT"></h2>
+    <div class="hint" id="trS"></div>
+  </div>
+  <div class="readyph" id="readyPh"><img id="readyImg" alt=""><span data-t="photoFromBaker"></span></div>
+  <div class="timeline" id="timeline"></div>
+  <div class="summary" id="trSum"></div>
+  <div class="ownerpromo"><b data-t="promoT"></b> <span data-t="promoS"></span><br><a id="ownerA" href="owner/" target="_blank" data-t="promoA"></a></div>
+  <div style="margin-top:18px"><button class="btn outline" id="again" data-t="again"></button></div>
+</div>
+
+</main>
+
+<div class="bar" id="bar"><div class="wrap">
+  <div><small id="barL"></small><b id="barV">—</b></div>
+  <button class="btn" id="next"></button>
+</div></div>
+
+<div class="tds" id="tds"><div class="box">
+  <div class="bankrow"><b>Secure checkout</b><span>3-D Secure · Mastercard ID Check</span></div>
+  <h3 data-t="tdsT"></h3>
+  <p data-t="tdsS"></p>
+  <table><tr><td>Merchant</td><td>Melihova Cake Stories, Minsk</td></tr><tr><td>Amount</td><td id="tdsAmt"></td></tr><tr><td>Card</td><td id="tdsCard"></td></tr></table>
+  <div class="otp" id="otp"></div>
+  <button class="btn" id="tdsOk" data-t="confirm"></button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API="api/";
+const RATES={BYN:1,EUR:3.45,USD:3.05,GBP:4.05}; // BYN per unit, illustrative
+const SYM={BYN:" BYN",EUR:"€",USD:"$",GBP:"£"};
+const CATALOG=[
+ {id:"strawberry",kg:86,ru:"Клубничное облако",en:"Strawberry cloud",dru:"Ванильный бисквит, сливочный крем, свежая клубника",den:"Vanilla sponge, whipped cream, fresh strawberries"},
+ {id:"medovik",kg:72,ru:"Медовик",en:"Honey cake (Medovik)",dru:"Восемь медовых коржей, сметанный крем",den:"Eight honey layers, sour cream frosting"},
+ {id:"opera",kg:92,ru:"Опера",en:"Opéra",dru:"Миндальный бисквит, кофе, тёмный шоколад",den:"Almond sponge, coffee, dark chocolate"},
+ {id:"fraisier",kg:94,ru:"Фрезье",en:"Fraisier",dru:"Клубника, крем муслин, ягодное желе",den:"Strawberries, mousseline cream, berry glaze"},
+ {id:"napoleon",kg:76,ru:"Наполеон",en:"Napoleon",dru:"Слоёные коржи, заварной крем",den:"Puff pastry layers, custard cream"},
+ {id:"pavlova",kg:88,ru:"Павлова",en:"Pavlova",dru:"Безе, маскарпоне, сезонные ягоды",den:"Meringue, mascarpone, seasonal berries"},
+ {id:"honore",kg:98,ru:"Сент-Оноре",en:"St. Honoré",dru:"Профитроли, карамель, шоколад",den:"Profiteroles, caramel, chocolate"},
+ {id:"sacher",kg:84,ru:"Захер",en:"Sacher",dru:"Шоколадный бисквит, абрикосовый конфитюр",den:"Chocolate sponge, apricot jam"}
+];
+const WEIGHTS=[1,1.5,2,3];
+const FILLS=[{id:"van",ru:"Ваниль и клубника",en:"Vanilla & strawberry",add:0},{id:"choc",ru:"Шоколад и вишня",en:"Chocolate & cherry",add:0},{id:"pist",ru:"Фисташка и малина",en:"Pistachio & raspberry",add:12},{id:"car",ru:"Солёная карамель",en:"Salted caramel",add:6}];
+const DECOR=[{id:"berries",ru:"Свежие ягоды",en:"Fresh berries",add:18},{id:"flowers",ru:"Живые цветы",en:"Fresh flowers",add:25},{id:"candles",ru:"Свечи и топпер",en:"Candles & topper",add:15},{id:"balloons",ru:"Шары к торту",en:"Balloons with the cake",add:35}];
+const SLOTS=["10:00–12:00","12:00–15:00","15:00–18:00","18:00–21:00"];
+const DELIVERY=15;
+
+const T={
+ru:{ribbon:"Демо-концепт · не официальный сайт.",ownerLink:"Открыть вид кондитера →",heroCap:"Доставка по Минску · заказ из любой страны",heroT:"Торт близким<br>в Минск, <i>даже издалека</i>",heroS:"Выберите торт, укажите адрес и оплатите картой любого банка мира. Мы испечём, сфотографируем и привезём.",stampT:"Заказ из Дублина за 3 минуты",stampS:"Оплата в евро, доставка маме на Каменную Горку",catT:"Торты",swipe:"листайте →",howT:"Как это работает",
+how:[["Выбираете торт","Вес, начинка, декор и надпись. Цена видна сразу."],["Адрес и время","Кому, куда и когда привезти. Можно приложить открытку."],["Платите картой","Visa или Mastercard любой страны, в евро, долларах, фунтах или рублях."],["Следите онлайн","Кондитер подтверждает заказ, присылает фото готового торта и статус доставки."]],
+quote:"«Хотела заказать торт маме из Ирландии, но не смогла оплатить банковским переводом.»",quoteW:"Из отзыва в Google Maps. Эта страница сделана, чтобы такого больше не было",
+addr:"Минск, ул. М. Богдановича 118, оф. 53г",disc:"Демонстрационный макет, сделан без участия владельца. Оплата не списывается, цены условные.",
+step1:"Шаг 1 из 3",cakeT:"Ваш торт",weight:"Вес",filling:"Начинка",decor:"Декор",inscr:"Надпись",optional:"необязательно",inscrPh:"С днём рождения, мама!",
+step2:"Шаг 2 из 3",dlvT:"Кому и когда",date:"Дата",slot:"Время доставки",recipient:"Получатель",rName:"Имя",rPhone:"Телефон получателя",rAddr:"Адрес в Минске",rHint:"Курьер позвонит получателю за 30 минут. Сюрприз не испортим: про цену не скажем.",note:"Открытка к торту",notePh:"Мамочка, с днём рождения! Скучаю и очень люблю. Твоя Шивон",you:"Ваши контакты",sName:"Ваше имя",sContact:"WhatsApp, Telegram или email — пришлём статус и фото",
+step3:"Шаг 3 из 3",payT:"Оплата",currency:"Валюта",curHint:"по курсу банка",card:"Карта",anyBank:"Любой банк мира",secure:"Платёж защищён 3-D Secure. Данные карты не попадают к кондитеру.",
+cake:"Торт",delivery:"Доставка по Минску",total:"Итого",next1:"Дальше: кому и когда",next2:"К оплате",pay:"Оплатить",
+tdsT:"Подтвердите платёж",tdsS:"Мы отправили код в SMS. В демо он уже вписан.",confirm:"Подтвердить",
+live:"Статус в реальном времени",trT:"Заказ оплачен",photoFromBaker:"Фото от кондитера",promoT:"Это видит кондитер.",promoS:"Откройте вид кондитера на другом телефоне или вкладке: заказ уже там, а кнопки меняют статус здесь.",promoA:"Открыть вид кондитера →",again:"Сделать ещё заказ",
+st:{paid:"Оплата получена",accepted:"Кондитер принял заказ",baking:"Торт готовится",ready:"Торт готов, вот фото",courier:"Курьер в пути",delivered:"Доставлено, получатель доволен"},
+sum:{order:"Заказ",when:"Когда",to:"Кому",paid:"Оплачено"},kg:"кг",serv:"порц.",from:"от",days:["вс","пн","вт","ср","чт","пт","сб"],today:"сегодня",fill:"Заполните имя, телефон и адрес получателя",placed:"Заказ №"},
+en:{ribbon:"Demo concept · not the official site.",ownerLink:"Open the baker’s view →",heroCap:"Delivery in Minsk · order from anywhere",heroT:"Send a cake<br>to Minsk, <i>from anywhere</i>",heroS:"Pick a cake, add the address and pay with a card from any bank in the world. We bake it, photograph it and deliver it.",stampT:"Ordered from Dublin in 3 minutes",stampS:"Paid in euros, delivered to mum in Minsk",catT:"Cakes",swipe:"swipe →",howT:"How it works",
+how:[["Choose a cake","Weight, filling, decoration and text. Price shown instantly."],["Address & time","Who, where and when. Add a greeting card."],["Pay by card","Visa or Mastercard from any country, in EUR, USD, GBP or BYN."],["Track it live","The baker confirms, sends a photo of the finished cake and the delivery status."]],
+quote:"“I wanted to order a cake for my mum from Ireland, but couldn’t pay by bank transfer.”",quoteW:"From a Google Maps review. This page exists so it never happens again",
+addr:"Minsk, 118 M. Bogdanovich St, office 53g",disc:"Demo mockup made without the owner’s involvement. No money is charged, prices are illustrative.",
+step1:"Step 1 of 3",cakeT:"Your cake",weight:"Weight",filling:"Filling",decor:"Decoration",inscr:"Text on the cake",optional:"optional",inscrPh:"Happy birthday, Mum!",
+step2:"Step 2 of 3",dlvT:"Who & when",date:"Date",slot:"Delivery window",recipient:"Recipient",rName:"Name",rPhone:"Recipient’s phone",rAddr:"Address in Minsk",rHint:"The courier calls 30 minutes ahead. We never mention the price.",note:"Greeting card",notePh:"Happy birthday, Mum! Miss you and love you lots. Siobhan",you:"Your contacts",sName:"Your name",sContact:"WhatsApp, Telegram or email — for status and photo",
+step3:"Step 3 of 3",payT:"Payment",currency:"Currency",curHint:"bank rate",card:"Card",anyBank:"Any bank worldwide",secure:"Protected by 3-D Secure. Card details never reach the bakery.",
+cake:"Cake",delivery:"Delivery in Minsk",total:"Total",next1:"Next: who & when",next2:"Go to payment",pay:"Pay",
+tdsT:"Confirm your payment",tdsS:"We sent a code by SMS. In this demo it’s pre-filled.",confirm:"Confirm",
+live:"Live status",trT:"Order paid",photoFromBaker:"Photo from the baker",promoT:"This is what the baker sees.",promoS:"Open the baker’s view on another phone or tab: the order is already there, and its buttons update this page.",promoA:"Open the baker’s view →",again:"Place another order",
+st:{paid:"Payment received",accepted:"Baker accepted the order",baking:"Cake in the making",ready:"Cake is ready — here’s a photo",courier:"Courier on the way",delivered:"Delivered — happy recipient"},
+sum:{order:"Order",when:"When",to:"To",paid:"Paid"},kg:"kg",serv:"serv.",from:"from",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],today:"today",fill:"Please fill in the recipient’s name, phone and address",placed:"Order #"}
+};
+const ORDER=["paid","accepted","baking","ready","courier","delivered"];
+
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+const TZC={"Europe/Dublin":["Ирландия","Ireland","EUR","IE"],"Europe/London":["Великобритания","UK","GBP","GB"],"Europe/Warsaw":["Польша","Poland","EUR","PL"],"Europe/Vilnius":["Литва","Lithuania","EUR","LT"],"Europe/Berlin":["Германия","Germany","EUR","DE"],"America/New_York":["США","USA","USD","US"],"Europe/Minsk":["Беларусь","Belarus","BYN","BY"],"Europe/Moscow":["Россия","Russia","USD","RU"]};
+// Visitors from Minsk/Moscow (the owner testing the demo) get the Irish customer persona from the review
+const where=(TZC[tz]&&!["BY","RU"].includes(TZC[tz][3]))?TZC[tz]:["Ирландия","Ireland","EUR","IE"];
+const urlLang=new URLSearchParams(location.search).get("lang");
+const S={lang:urlLang||((navigator.language||"ru").match(/^(ru|be|uk)/)?"ru":"en"),cur:null,cake:"strawberry",kg:1.5,fill:"van",decor:new Set(["berries"]),date:null,slot:SLOTS[2],screen:"home",order:null};
+S.cur=where[2];
+
+const $=id=>document.getElementById(id);
+const t=k=>T[S.lang][k];
+const L=o=>o[S.lang];
+const ru=()=>S.lang==="ru";
+const money=byn=>{const v=byn/RATES[S.cur];return S.cur==="BYN"?Math.round(v)+" BYN":SYM[S.cur]+(v>=100?Math.round(v):v.toFixed(2))};
+const num=w=>String(w).replace(".",ru()?",":".");
+const cake=()=>CATALOG.find(c=>c.id===S.cake);
+const cakeByn=()=>{let p=(cake().kg+FILLS.find(f=>f.id===S.fill).add)*S.kg;S.decor.forEach(d=>p+=DECOR.find(x=>x.id===d).add);return p};
+const total=()=>cakeByn()+DELIVERY;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmtDate(iso,long){const d=new Date(iso+"T12:00");return d.toLocaleDateString(ru()?"ru-RU":"en-GB",long?{weekday:"long",day:"numeric",month:"long"}:{day:"numeric",month:"short"})}
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("on"),2200)}
+
+const dates=[...Array(8)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+2+i);return d.toISOString().slice(0,10)});
+S.date=dates[1];
+
+function applyText(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t(e.dataset.t));
+  $("inscr").placeholder=t("inscrPh");$("note").placeholder=t("notePh");
+  $("rName").placeholder=ru()?"Ольга Ивановна":"Olga Ivanova";$("rPhone").placeholder="+375 29 …";$("rAddr").placeholder=ru()?"ул. Есенина 12, кв. 40":"12 Yesenina St, apt 40";
+  $("sName").placeholder=ru()?"Шивон":"Siobhan";$("sContact").placeholder="+353 87 … / @username";
+  document.querySelectorAll("#langT button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
+  $("flags").innerHTML=(ru()?["Ирландия","Польша","Литва","Германия","Великобритания","США"]:["Ireland","Poland","Lithuania","Germany","UK","USA"]).map(x=>`<span>${x}</span>`).join("")+`<span>+ ${ru()?"ещё 40 стран":"40 more countries"}</span>`;
+  $("how").innerHTML=t("how").map((h,i)=>`<div><span class="n">${["i.","ii.","iii.","iv."][i]}</span><div><b>${h[0]}</b><p>${h[1]}</p></div></div>`).join("");
+}
+function renderHome(){
+  $("catalog").innerHTML=CATALOG.map(c=>`<button class="prod" data-cake="${c.id}"><div class="ph"><img src="img/${c.id}.jpg" alt="" loading="lazy"></div><h3>${L(c)}</h3><p>${ru()?c.dru:c.den}</p><div class="pr">${t("from")} ${money(c.kg)} / ${t("kg")}</div></button>`).join("");
+}
+function renderCake(){
+  const c=cake();$("ckImg").src=`img/${c.id}.jpg`;$("ckName").textContent=L(c);$("ckDesc").textContent=ru()?c.dru:c.den;
+  $("kgV").textContent=num(S.kg)+" "+t("kg");
+  $("weights").innerHTML=WEIGHTS.map(w=>`<button class="w ${S.kg===w?"on":""}" data-kg="${w}"><b>${num(w)}</b><span>${Math.round(w*7)}–${Math.round(w*7)+2} ${t("serv")}</span></button>`).join("");
+  $("fills").innerHTML=FILLS.map(f=>`<button class="opt ${S.fill===f.id?"on":""}" data-fill="${f.id}"><span class="dot"></span>${L(f)}<em>${f.add?"+"+money(f.add)+" / "+t("kg"):""}</em></button>`).join("");
+  $("decor").innerHTML=DECOR.map(d=>`<button class="opt sq ${S.decor.has(d.id)?"on":""}" data-decor="${d.id}"><span class="dot"></span>${L(d)}<em>+${money(d.add)}</em></button>`).join("");
+}
+function renderDlv(){
+  $("dateV").textContent=fmtDate(S.date,true);
+  $("dates").innerHTML=dates.map(d=>{const x=new Date(d+"T12:00");return `<button class="chip ${S.date===d?"on":""}" data-date="${d}"><b>${x.getDate()}</b><span>${t("days")[x.getDay()]}</span></button>`}).join("");
+  $("slots").innerHTML=SLOTS.map(s=>`<button class="chip sm ${S.slot===s?"on":""}" data-slot="${s}">${s}</button>`).join("");
+  $("notePrev").textContent=$("note").value||t("notePh");
+}
+function lines(){
+  const c=cake(),f=FILLS.find(x=>x.id===S.fill);
+  const r=[[`${L(c)}, ${num(S.kg)} ${t("kg")}, ${L(f).toLowerCase()}`,(c.kg+f.add)*S.kg]];
+  S.decor.forEach(id=>{const d=DECOR.find(x=>x.id===id);r.push([L(d),d.add])});
+  r.push([t("delivery")+", "+fmtDate(S.date)+", "+S.slot,DELIVERY]);
+  return r;
+}
+function renderPay(){
+  $("lines").innerHTML=lines().map(l=>`<div class="line"><span>${esc(l[0])}</span><span>${money(l[1])}</span></div>`).join("")+`<div class="line t"><span>${t("total")}</span><span>${money(total())}</span></div>`;
+  $("curs").innerHTML=["EUR","USD","GBP","BYN"].map(c=>`<button class="${S.cur===c?"on":""}" data-cur="${c}">${c}</button>`).join("");
+}
+function renderBar(){
+  const sc=S.screen;
+  $("bar").style.display=sc==="track"?"none":"block";
+  $("barL").textContent=t("total");
+  $("barV").textContent=sc==="home"?money(total()):money(total());
+  $("next").disabled=false;
+  $("next").innerHTML=sc==="home"?(ru()?"Собрать торт":"Build a cake"):sc==="cake"?t("next1"):sc==="dlv"?t("next2"):`${t("pay")} ${money(total())}`;
+  $("back").classList.toggle("show",sc==="cake"||sc==="dlv"||sc==="pay");
+}
+function show(sc,noscroll){
+  S.screen=sc;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+sc));
+  if(sc==="home")renderHome();if(sc==="cake")renderCake();if(sc==="dlv")renderDlv();if(sc==="pay")renderPay();if(sc==="track")renderTrack();
+  renderBar();
+  if(!noscroll)window.scrollTo({top:0});
+}
+function renderAll(){applyText();show(S.screen,true)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-l],[data-cake],[data-kg],[data-fill],[data-decor],[data-date],[data-slot],[data-cur]");if(!b)return;const d=b.dataset;
+  if(d.l){S.lang=d.l;renderAll()}
+  else if(d.cake){S.cake=d.cake;show("cake")}
+  else if(d.kg){S.kg=+d.kg;renderCake();renderBar()}
+  else if(d.fill){S.fill=d.fill;renderCake();renderBar()}
+  else if(d.decor){S.decor.has(d.decor)?S.decor.delete(d.decor):S.decor.add(d.decor);renderCake();renderBar()}
+  else if(d.date){S.date=d.date;renderDlv();renderBar()}
+  else if(d.slot){S.slot=d.slot;renderDlv();renderBar()}
+  else if(d.cur){S.cur=d.cur;renderPay();renderBar()}
+});
+$("note").addEventListener("input",()=>$("notePrev").textContent=$("note").value||t("notePh"));
+$("back").onclick=()=>show({cake:"home",dlv:"cake",pay:"dlv"}[S.screen]||"home");
+$("next").onclick=()=>{
+  if(S.screen==="home")return show("cake");
+  if(S.screen==="cake")return show("dlv");
+  if(S.screen==="dlv"){
+    // prefill the demo persona so a quick tap-through still works
+    if(!$("rName").value)$("rName").value=$("rName").placeholder;
+    if(!$("rPhone").value)$("rPhone").value="+375 29 555-12-34";
+    if(!$("rAddr").value)$("rAddr").value=$("rAddr").placeholder;
+    if(!$("sName").value)$("sName").value=$("sName").placeholder;
+    if(!$("sContact").value)$("sContact").value="+353 87 123 4567";
+    return show("pay");
+  }
+  if(S.screen==="pay")return open3ds();
+};
+function open3ds(){
+  $("tdsAmt").textContent=money(total());
+  $("tdsCard").textContent="Mastercard •••• "+$("cardNo").value.replace(/\D/g,"").slice(-4);
+  $("otp").innerHTML="482913".split("").map(c=>`<input maxlength="1" value="${c}" inputmode="numeric">`).join("");
+  $("tdsOk").disabled=false;$("tdsOk").innerHTML=t("confirm");
+  $("tds").classList.add("on");
+}
+$("tds").addEventListener("click",e=>{if(e.target.id==="tds")$("tds").classList.remove("on")});
+$("tdsOk").onclick=async()=>{
+  const b=$("tdsOk");b.disabled=true;b.innerHTML='<div class="spin"></div>';
+  const c=cake(),f=FILLS.find(x=>x.id===S.fill);
+  const payload={cake:c.ru,img:c.id,kg:S.kg,filling:f.ru,decor:[...S.decor].map(id=>DECOR.find(x=>x.id===id).ru),inscription:$("inscr").value,note:$("note").value||T.ru.notePh,
+    date:S.date,slot:S.slot,recipient:$("rName").value,rphone:$("rPhone").value,address:$("rAddr").value,sender:$("sName").value,contact:$("sContact").value,
+    country:where[0],tz,lang:S.lang,totalByn:Math.round(total()),paid:money(total()),cardCountry:where[3]};
+  try{
+    const r=await fetch(API+"orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+    if(!r.ok)throw 0;
+    S.order=await r.json();
+    history.replaceState(null,"","#o="+S.order.id);
+  }catch{ // offline fallback: still show the flow
+    S.order={id:null,no:2401,status:"paid",history:[{s:"paid",t:Date.now()}],...payload};
+  }
+  setTimeout(()=>{$("tds").classList.remove("on");show("track");listen()},700);
+};
+let es=null;
+function listen(){
+  if(!S.order||!S.order.id)return;
+  es&&es.close();
+  es=new EventSource(API+"stream?order="+S.order.id);
+  es.onmessage=e=>{const o=JSON.parse(e.data);const prev=S.order.status;S.order=o;renderTrack();if(prev!==o.status)toast(t("st")[o.status])};
+}
+function renderTrack(){
+  const o=S.order;if(!o)return;
+  $("trT").textContent=o.status==="paid"?t("trT"):t("st")[o.status];
+  $("trS").textContent=`${t("placed")}${o.no} · ${o.paid}`;
+  const idx=ORDER.indexOf(o.status);
+  const times={};(o.history||[]).forEach(h=>times[h.s]=h.t);
+  $("timeline").innerHTML=ORDER.map((s,i)=>`<div class="tl ${i<idx?"done":i===idx?"now":""}">${t("st")[s]}<em>${times[s]?new Date(times[s]).toLocaleTimeString(ru()?"ru-RU":"en-GB",{hour:"2-digit",minute:"2-digit"}):""}</em></div>`).join("");
+  const ph=$("readyPh");if(o.photo){$("readyImg").src="img/"+o.photo+".jpg";ph.classList.add("on")}else ph.classList.remove("on");
+  $("trSum").innerHTML=`<div><span>${t("sum").order}</span><span>${esc(L(CATALOG.find(c=>c.id===o.img)||cake()))}, ${num(o.kg)} ${t("kg")}</span></div><div><span>${t("sum").when}</span><span>${fmtDate(o.date,true)}, ${esc(o.slot)}</span></div><div><span>${t("sum").to}</span><span>${esc(o.recipient)}, ${esc(o.address)}</span></div><div><span>${t("sum").paid}</span><span>${esc(o.paid)} · Mastercard</span></div>`;
+  if(o.id)$("ownerA").href="owner/#o="+o.id;
+}
+$("again").onclick=()=>{es&&es.close();S.order=null;history.replaceState(null,"",location.pathname+location.search);show("home")};
+
+// restore an order from the URL (refresh / shared link)
+(async()=>{
+  applyText();
+  const m=location.hash.match(/o=([a-f0-9]{8})/);
+  if(m){try{const r=await fetch(API+"orders/"+m[1]);if(r.ok){S.order=await r.json();show("track");listen();return}}catch{}}
+  show("home",true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Melihova — заказы (демо)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F1EEF6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE8F2;--top:#FFFFFF;--bub:#FFFFFF;--me:#E4DBFA;--ink:#1D1828;--ink2:#5D5670;--muted:#958FA3;--line:#E3DEEA;--vio:#6E56CF;--vio2:#8A75E0;--ok:#2F7D57;--warn:#B7791F}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.ribbon{font-size:11px;text-align:center;padding:7px 14px;color:var(--ink2);background:#F7F5FA;border-bottom:1px solid var(--line)}
+.ribbon a{color:var(--vio);font-weight:600;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:var(--top);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 14px}
+.ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff;display:grid;place-items:center;font-family:Cormorant,serif;font-size:20px;font-style:italic;flex:0 0 40px}
+.top b{display:block;font-size:15px}
+.top span{font-size:12px;color:var(--ok)}
+.top .cnt{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);line-height:1.3}
+.top .cnt b{font-size:16px;color:var(--ink)}
+.view{flex:1;display:none;padding:14px 12px 96px}
+.view.on{display:block}
+
+.day{text-align:center;margin:8px 0 12px}
+.day span{font-size:11.5px;background:rgba(255,255,255,.75);padding:4px 10px;border-radius:10px;color:var(--ink2)}
+.msg{max-width:92%;margin-bottom:10px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.bub{background:var(--bub);border-radius:14px 14px 14px 4px;overflow:hidden;border:1px solid var(--line)}
+.msg.me{margin-left:auto}
+.msg.me .bub{background:var(--me);border-radius:14px 14px 4px 14px;border-color:#D6CBF5;padding:9px 12px;font-size:13.5px}
+.msg .meta{font-size:10.5px;color:var(--muted);margin-top:3px;padding:0 4px}
+.msg.me .meta{text-align:right}
+.msg.new .bub{border-color:var(--vio);box-shadow:0 0 0 3px rgba(110,86,207,.15)}
+.oc .hd{display:flex;gap:12px;padding:12px}
+.oc .ph{width:74px;height:74px;flex:0 0 74px;border-radius:10px;overflow:hidden;background:#EFE7DD}
+.oc .ttl{font-size:12px;color:var(--muted)}
+.oc .ttl b{color:var(--ink)}
+.oc h3{font-family:Cormorant,serif;font-weight:600;font-size:21px;line-height:1.1;margin:2px 0}
+.paid{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--ok);background:#E5F3EC;padding:3px 8px;border-radius:8px;margin-top:4px}
+.oc dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;padding:0 12px 12px;font-size:13px}
+.oc dt{color:var(--muted)}
+.oc dd{color:var(--ink)}
+.oc .note{margin:0 12px 12px;padding:10px 12px;background:#FBF8F4;border-left:2px solid #C9B9AD;font-family:Cormorant,serif;font-style:italic;font-size:17px;line-height:1.3;color:#5E504A}
+.flag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:4px;background:#EEE9F8;color:var(--vio);margin-left:4px;vertical-align:1px}
+.acts{display:flex;gap:6px;padding:10px 12px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.act{flex:1;min-width:120px;height:42px;border-radius:10px;background:var(--vio);color:#fff;font-weight:600;font-size:13.5px}
+.act.ghost{background:#F1EEF8;color:var(--vio)}
+.done{padding:10px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ok);font-weight:600}
+.stbar{display:flex;gap:3px;padding:0 12px 12px}
+.stbar i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.stbar i.on{background:var(--vio)}
+.empty{text-align:center;padding:40px 20px;color:var(--ink2)}
+.empty b{display:block;font-family:Cormorant,serif;font-size:26px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.empty a{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:10px;background:var(--vio);color:#fff;font-weight:600;text-decoration:none}
+
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(29,24,40,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{width:100%;max-width:520px;background:#fff;border-radius:18px 18px 0 0;padding:18px 14px calc(18px + env(safe-area-inset-bottom));animation:pop .25s}
+.sheet h4{font-size:16px;margin-bottom:4px}
+.sheet p{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pick button{aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#EFE7DD}
+.pick button.on{border-color:var(--vio)}
+
+/* calendar */
+h2{font-family:Cormorant,serif;font-weight:500;font-size:30px;line-height:1;margin:6px 2px 4px}
+.sub{font-size:12.5px;color:var(--muted);margin:0 2px 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.cal .r{display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cal .r:last-child{border:0}
+.cal .d b{display:block;font-size:14px}
+.cal .d span{font-size:11px;color:var(--muted)}
+.cal .bar{height:10px;border-radius:5px;background:#F1EEF8;overflow:hidden;position:relative}
+.cal .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--vio)}
+.cal .bar i.full{background:var(--warn)}
+.cal .k{text-align:right;font-weight:600}
+.cal .k span{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
+.legend{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* money */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi span{font-size:11.5px;color:var(--muted)}
+.kpi b{display:block;font-family:Cormorant,serif;font-weight:600;font-size:30px;line-height:1.1;margin-top:4px}
+.kpi em{font-style:normal;font-size:11.5px;color:var(--ok);font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;font-size:13px}
+.cmp div{padding:10px 0;border-bottom:1px solid var(--line)}
+.cmp div:nth-child(odd){color:var(--muted);padding-right:10px}
+.cmp .h{font-weight:600;color:var(--ink)!important;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.countries .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.countries .r:last-child{border:0}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600;color:var(--muted)}
+.tabs button.on{color:var(--vio)}
+.tabs svg{width:22px;height:22px}
+.tabs .badge{position:absolute;margin-left:18px;margin-top:-4px;min-width:16px;height:16px;border-radius:8px;background:#E5484D;color:#fff;font-size:10px;line-height:16px;padding:0 4px;display:none}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-8px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:92%;display:flex;gap:10px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast i{width:8px;height:8px;border-radius:50%;background:#7CE0A8;flex:0 0 8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="ribbon">Демо: так заказы с сайта видит кондитер. <a href="../" target="_blank">Открыть сайт клиента →</a></div>
+  <div class="top">
+    <div class="ava">M</div>
+    <div><b>Заказы с сайта</b><span id="conn">● онлайн</span></div>
+    <div class="cnt">оплачено сегодня<br><b id="todaySum">0 BYN</b></div>
+  </div>
+
+  <div class="view on" id="v-chat"><div id="feed"></div></div>
+
+  <div class="view" id="v-cal">
+    <h2>Загрузка</h2>
+    <div class="sub">Кг тортов по дням. Лимит производства 12 кг в день: когда день заполнен, сайт перестаёт принимать на него заказы.</div>
+    <div class="card cal" id="cal"></div>
+  </div>
+
+  <div class="view" id="v-money">
+    <h2>Деньги</h2>
+    <div class="sub">Декабрь. Цифры в демо условные, новые заказы добавляются сразу.</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="cmp">
+        <div class="h">Сейчас</div><div class="h">С сайтом</div>
+        <div>Переписка в Viber, 10–15 сообщений на заказ</div><div>Заказ приходит заполненным</div>
+        <div>Банковский перевод, иностранцы не могут оплатить</div><div>Карта любой страны, деньги в BYN на счёт</div>
+        <div>Предоплату проверяете вручную</div><div>Оплата видна сразу</div>
+        <div>Клиент пишет «ну что, готово?»</div><div>Клиент видит статус и фото сам</div>
+      </div>
+    </div>
+    <div class="card countries"><div style="font-weight:600;margin-bottom:6px">Откуда заказывают</div><div id="countries"></div></div>
+  </div>
+</div>
+
+<div class="tabs"><div class="in">
+  <button class="on" data-v="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="badge" id="badge"></span>Заказы</button>
+  <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Календарь</button>
+  <button data-v="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Деньги</button>
+</div></div>
+
+<div class="sheet" id="sheet"><div class="box">
+  <h4>Фото готового торта</h4>
+  <p>Клиент сразу увидит его у себя на странице заказа.</p>
+  <div class="pick" id="pick"></div>
+  <button class="act" id="sendPhoto" style="width:100%">Отправить клиенту</button>
+</div></div>
+
+<div class="toast" id="toast"><i></i><span id="toastT"></span></div>
+
+<script>
+const API="../api/";
+const ORDER=["paid","accepted","baking","ready","courier","delivered"];
+const NEXT={paid:["accepted","Принять заказ"],accepted:["baking","Начать готовить"],baking:["ready","Готов — отправить фото"],ready:["courier","Передать курьеру"],courier:["delivered","Доставлено"]};
+const ME={accepted:"Приняли заказ. Клиенту ушло уведомление",baking:"Торт в работе",ready:"Фото готового торта отправлено клиенту",courier:"Передали курьеру, клиент видит статус",delivered:"Доставлено. Через час клиенту уйдёт просьба оставить отзыв в Google"};
+const IMGS=["strawberry","medovik","opera","fraisier","napoleon","pavlova","honore","sacher"];
+const FLAG={IE:"IE",GB:"UK",PL:"PL",LT:"LT",DE:"DE",US:"US",BY:"BY",RU:"RU"};
+let orders=[],seen=new Set(),unread=0,photoFor=null,photoPick=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hm=t=>new Date(t).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+const dlong=iso=>new Date(iso+"T12:00").toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"long"});
+function toast(m){$("toastT").textContent=m;const e=$("toast");e.classList.add("on");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("on"),2600)}
+
+function card(o,isNew){
+  const idx=ORDER.indexOf(o.status), nx=NEXT[o.status];
+  const abroad=o.cardCountry&&o.cardCountry!=="BY";
+  return `<div class="msg ${isNew?"new":""}" id="m-${o.id}"><div class="bub oc">
+    <div class="hd"><div class="ph"><img src="../img/${esc(o.img)}.jpg" alt=""></div><div>
+      <div class="ttl"><b>Заказ №${o.no}</b> · ${hm(o.created)}</div>
+      <h3>${esc(o.cake)}, ${String(o.kg).replace(".",",")} кг</h3>
+      <div class="paid">✓ Оплачено ${esc(o.paid)} картой${abroad?` <span class="flag">${FLAG[o.cardCountry]||esc(o.cardCountry)}</span>`:""}</div>
+    </div></div>
+    <div class="stbar">${ORDER.map((s,i)=>`<i class="${i<=idx?"on":""}"></i>`).join("")}</div>
+    <dl>
+      <dt>Начинка</dt><dd>${esc(o.filling)}</dd>
+      ${o.decor&&o.decor.length?`<dt>Декор</dt><dd>${o.decor.map(esc).join(", ")}</dd>`:""}
+      ${o.inscription?`<dt>Надпись</dt><dd>«${esc(o.inscription)}»</dd>`:""}
+      <dt>Когда</dt><dd><b>${dlong(o.date)}</b>, ${esc(o.slot)}</dd>
+      <dt>Кому</dt><dd>${esc(o.recipient)}, ${esc(o.rphone)}<br>${esc(o.address)}</dd>
+      <dt>Заказчик</dt><dd>${esc(o.sender)}${o.country?`, ${esc(o.country)}`:""}<br>${esc(o.contact)}</dd>
+    </dl>
+    ${o.note?`<div class="note">${esc(o.note)}</div>`:""}
+    ${nx?`<div class="acts"><button class="act" data-id="${o.id}" data-to="${nx[0]}">${nx[1]}</button>${o.status==="paid"?`<button class="act ghost" data-call="${esc(o.contact)}">Написать клиенту</button>`:""}</div>`:`<div class="done">✓ Заказ завершён</div>`}
+  </div><div class="meta">Сайт · ${hm(o.created)}</div></div>`
+  + (o.history||[]).filter(h=>h.s!=="paid").map(h=>`<div class="msg me"><div class="bub">${ME[h.s]}${h.s==="ready"&&o.photo?`<div style="margin-top:8px;border-radius:10px;overflow:hidden;aspect-ratio:1/1;max-width:180px"><img src="../img/${esc(o.photo)}.jpg"></div>`:""}</div><div class="meta">${hm(h.t)} ✓✓</div></div>`).join("");
+}
+function renderFeed(newId){
+  const f=$("feed");
+  if(!orders.length){f.innerHTML=`<div class="empty"><b>Пока тихо</b>Оформите заказ на сайте клиента: он появится здесь через секунду, уже оплаченный и заполненный.<br><a href="../" target="_blank">Открыть сайт клиента</a></div>`;return}
+  f.innerHTML=`<div class="day"><span>Сегодня</span></div>`+orders.map(o=>card(o,o.id===newId)).join("");
+  const today=orders.filter(o=>new Date(o.created).toDateString()===new Date().toDateString()).reduce((s,o)=>s+(o.totalByn||0),0);
+  $("todaySum").textContent=today+" BYN";
+}
+
+// sample base load for the calendar and money tabs
+const BASE=[6.5,9,4,11,7.5,3,8,10.5,5,2];
+function renderCal(){
+  const rows=[];
+  for(let i=0;i<10;i++){
+    const d=new Date();d.setDate(d.getDate()+i);const iso=d.toISOString().slice(0,10);
+    const extra=orders.filter(o=>o.date===iso).reduce((s,o)=>s+o.kg,0);
+    const kg=BASE[i]+extra, pct=Math.min(100,kg/12*100);
+    rows.push(`<div class="r"><div class="d"><b>${d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})}</b><span>${d.toLocaleDateString("ru-RU",{weekday:"short"})}${i===0?", сегодня":""}</span></div><div class="bar"><i class="${kg>=12?"full":""}" style="width:${pct}%"></i></div><div class="k">${String(kg).replace(".",",")}<span>${kg>=12?"закрыт":"из 12 кг"}</span></div></div>`);
+  }
+  $("cal").innerHTML=rows.join("")+`<div class="legend">Фиолетовым — принятые заказы, включая новые с сайта. Оранжевым — день заполнен.</div>`;
+}
+function renderMoney(){
+  const live=orders.reduce((s,o)=>s+(o.totalByn||0),0), abroad=orders.filter(o=>o.cardCountry&&o.cardCountry!=="BY");
+  const rev=6840+live, cnt=48+orders.length, ab=11+abroad.length;
+  $("kpis").innerHTML=`<div class="kpi"><span>Выручка</span><b>${rev.toLocaleString("ru-RU")} BYN</b><em>+${live} с демо-заказов</em></div><div class="kpi"><span>Заказов</span><b>${cnt}</b><em>средний чек ${Math.round(rev/cnt)} BYN</em></div><div class="kpi"><span>Из-за рубежа</span><b>${ab}</b><em>раньше: 0, перевод не проходил</em></div><div class="kpi"><span>Времени на переписку</span><b>−9 ч</b><em>в неделю, по 15 мин на заказ</em></div>`;
+  const by={};[["Беларусь",37],["Ирландия",4],["Польша",3],["Литва",2],["Германия",2]].forEach(([k,v])=>by[k]=v);
+  orders.forEach(o=>{if(o.country)by[o.country]=(by[o.country]||0)+1});
+  $("countries").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><span>${esc(k)}</span><b>${v}</b></div>`).join("");
+}
+function renderAll(newId){renderFeed(newId);renderCal();renderMoney()}
+
+async function setStatus(id,to,photo){
+  try{const r=await fetch(API+"orders/"+id+"/status",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({status:to,photo})});if(r.ok)upsert(await r.json())}catch{toast("Нет связи с сервером")}
+}
+function upsert(o,fromStream){
+  const i=orders.findIndex(x=>x.id===o.id);const isNew=i<0;
+  if(isNew)orders.push(o);else orders[i]=o;
+  renderAll(isNew?o.id:null);
+  if(isNew&&fromStream&&!seen.has(o.id)){
+    seen.add(o.id);
+    toast(`Новый заказ №${o.no}${o.country&&o.country!=="Беларусь"?" из страны "+o.country:""} · ${o.paid}`);
+    if(!$("v-chat").classList.contains("on")){unread++;$("badge").textContent=unread;$("badge").style.display="block"}
+    setTimeout(()=>{const el=$("m-"+o.id);el&&el.scrollIntoView({behavior:"smooth",block:"center"})},100);
+  }
+}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-to]");
+  if(a){const id=a.dataset.id,to=a.dataset.to;
+    if(to==="ready"){photoFor=id;const o=orders.find(x=>x.id===id);photoPick=o.img;$("pick").innerHTML=IMGS.map(k=>`<button class="${k===photoPick?"on":""}" data-pk="${k}"><img src="../img/${k}.jpg"></button>`).join("");$("sheet").classList.add("on");return}
+    a.disabled=true;setStatus(id,to);return}
+  const pk=e.target.closest("[data-pk]");if(pk){photoPick=pk.dataset.pk;document.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b===pk));return}
+  if(e.target.id==="sheet")$("sheet").classList.remove("on");
+  const c=e.target.closest("[data-call]");if(c){toast("Откроется WhatsApp / Telegram клиента: "+c.dataset.call);return}
+  const v=e.target.closest("[data-v]");if(v){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b===v));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v.dataset.v));if(v.dataset.v==="chat"){unread=0;$("badge").style.display="none"}window.scrollTo({top:0})}
+});
+$("sendPhoto").onclick=()=>{$("sheet").classList.remove("on");setStatus(photoFor,"ready",photoPick)};
+
+(async()=>{
+  try{const r=await fetch(API+"orders");orders=await r.json();orders.forEach(o=>seen.add(o.id))}catch{}
+  renderAll();
+  const m=location.hash.match(/o=([a-f0-9]{8})/);
+  if(m)setTimeout(()=>{const el=$("m-"+m[1]);el&&el.scrollIntoView({block:"center"})},150);
+  else window.scrollTo({top:document.body.scrollHeight});
+  const es=new EventSource(API+"stream");
+  es.onopen=()=>$("conn").textContent="● онлайн";
+  es.onerror=()=>$("conn").textContent="○ переподключение…";
+  es.onmessage=e=>upsert(JSON.parse(e.data),true);
+})();
+</script>
+</body>
+</html>
